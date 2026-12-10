@@ -9,28 +9,34 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#16213A; --muted:#5A6478; --line:#DCE1E9;
-  --accent:#2450D8; --accent-soft:#E6ECFC; --lab:#B97F00; --lab-soft:#FFF4D6;
+  /* 배경색은 doc 문서(doc.css)와 같게: 라이트 #fff, 다크 #0d1117 */
+  --bg:#ffffff; --surface:#ffffff; --ink:#222222; --muted:#666666; --line:#d0d7de;
+  --accent:#185FA5; --accent-soft:#E6F1FB; --lab:#B97F00; --lab-soft:#FFF4D6;
   --warn:#C2410C; --warn-soft:#FDEBDD; --ok:#1F8A5B;
-  --term-bg:#0C1B33; --term-fg:#D6E2F5; --term-dim:#7F93B4; --term-prompt:#8FB3FF;
+  /* 명령 프롬프트: White 에서는 밝게, Black 에서는 어둡게 */
+  --term-bg:#f6f8fa; --term-fg:#1f2328; --term-dim:#6e7781; --term-prompt:#0969da; --term-hl:#9a6700;
+  --term-bar:rgba(0,0,0,.04); --term-dot:rgba(0,0,0,.18); --term-line:#d0d7de;
   --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --mono:"JetBrains Mono",Consolas,"D2Coding","Courier New",monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0E1420; --surface:#151D2C; --ink:#E6EBF3; --muted:#98A3B8; --line:#26324A;
-    --accent:#7C9BFF; --accent-soft:#1C2A4D; --lab:#F2B93B; --lab-soft:#2E2610;
-    --warn:#FB923C; --warn-soft:#3A2214; --ok:#4ADE9B;
-    --term-bg:#070D18; --term-fg:#D6E2F5; --term-dim:#6F82A3; --term-prompt:#8FB3FF;
+    --bg:#0d1117; --surface:#161b22; --ink:#e6edf3; --muted:#8d96a0; --line:#30363d;
+    --accent:#4493f8; --accent-soft:#152536; --lab:#d29922; --lab-soft:#2a2111;
+    --warn:#f0883e; --warn-soft:#3a2214; --ok:#3fb950;
+    --term-bg:#010409; --term-fg:#e6edf3; --term-dim:#8d96a0; --term-prompt:#79b3ec; --term-hl:#FFD479;
+    --term-bar:rgba(255,255,255,.06); --term-dot:rgba(255,255,255,.18); --term-line:#30363d;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0E1420; --surface:#151D2C; --ink:#E6EBF3; --muted:#98A3B8; --line:#26324A;
-  --accent:#7C9BFF; --accent-soft:#1C2A4D; --lab:#F2B93B; --lab-soft:#2E2610;
-  --warn:#FB923C; --warn-soft:#3A2214; --ok:#4ADE9B;
-  --term-bg:#070D18; color-scheme:dark;
+    --bg:#0d1117; --surface:#161b22; --ink:#e6edf3; --muted:#8d96a0; --line:#30363d;
+    --accent:#4493f8; --accent-soft:#152536; --lab:#d29922; --lab-soft:#2a2111;
+    --warn:#f0883e; --warn-soft:#3a2214; --ok:#3fb950;
+    --term-bg:#010409; --term-fg:#e6edf3; --term-dim:#8d96a0; --term-prompt:#79b3ec; --term-hl:#FFD479;
+    --term-bar:rgba(255,255,255,.06); --term-dot:rgba(255,255,255,.18); --term-line:#30363d;
+    color-scheme:dark;
 }
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);scroll-behavior:smooth}
@@ -54,12 +60,12 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 .facts li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:.92rem}
 .facts b{font-weight:600}
 
-.term{background:var(--term-bg);color:var(--term-fg);border-radius:12px;font-family:var(--mono);font-size:.84rem;line-height:1.6;overflow:hidden;box-shadow:0 18px 40px -22px rgba(12,27,51,.55)}
-.term-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:rgba(255,255,255,.06);font-family:var(--sans);font-size:.78rem;color:var(--term-dim)}
-.term-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18);display:inline-block}
+.term{background:var(--term-bg);color:var(--term-fg);border-radius:12px;font-family:var(--mono);font-size:.84rem;line-height:1.6;overflow:hidden;border:1px solid var(--term-line);box-shadow:0 18px 40px -26px rgba(12,27,51,.35)}
+.term-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--term-bar);font-family:var(--sans);font-size:.78rem;color:var(--term-dim)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--term-dot);display:inline-block}
 .term pre{margin:0;padding:14px 18px 18px;overflow-x:auto;white-space:pre;font-family:inherit}
 .term .p{color:var(--term-prompt)}
-.term .hl{color:#FFD479}
+.term .hl{color:var(--term-hl)}
 .term .dim{color:var(--term-dim)}
 .caret{display:inline-block;width:.6em;height:1.1em;background:var(--term-fg);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -182,10 +188,6 @@ footer{color:var(--muted);font-size:.86rem;padding:20px 0 40px;border-top:1px so
   <div>
     <h1>명령 프롬프트로<br>네트워크 들여다보기</h1>
     <p class="lead">눈에 보이지 않는 네트워크를 Windows 기본 명령어로 직접 확인해 봅니다. 개념은 짧게, 손으로 치는 시간은 길게 잡은 2시간 실습 과정입니다.</p>
-    <ul class="facts">
-      <li><b>대상</b> 컴퓨터공학과 1학년</li>
-      <li><b>시간</b> 120분</li>
-    </ul>
   </div>
   <div class="term" aria-label="명령 프롬프트 예시">
     <div class="term-bar"><i></i><i></i><i></i>&nbsp;명령 프롬프트</div>
