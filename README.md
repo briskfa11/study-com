@@ -5,7 +5,7 @@
 ## GitHub Pages (외부 접속)
 프로젝트의 정적 웹사이트는 아래 GitHub Pages 주소에서 확인할 수 있습니다:
 
-[https://bdkim.github.io/study-com](https://bdkim.github.io/study-com)
+[https://briskfa11.github.io/study-com/](https://briskfa11.github.io/study-com/)
 
 ---
 
