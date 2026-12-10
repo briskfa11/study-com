@@ -186,8 +186,22 @@ PAGE = """<!doctype html>
     .theme-btn span { padding: 1px 9px; border-radius: 4px; color: var(--muted); }
     :root[data-theme="light"] .theme-btn .t-light, :root[data-theme="dark"] .theme-btn .t-dark { background: var(--ink); color: var(--surface); }
     iframe#view { flex: 1; width: 100%; border: 0; background: var(--surface); }
-    @media (max-width: 760px) { .split { grid-template-columns: 1fr; grid-template-rows: 40% 1fr; }
-                                .lcol { border-right: 0; border-bottom: 1px solid var(--rule); } }
+    .page-head .theme-btn { display: none; }
+    /* 모바일: 목록만 전체 화면, 문서를 누르면 그 문서를 전체 화면으로 연다 (뒤로 가기로 목록) */
+    @media (max-width: 760px) {
+      .split { grid-template-columns: 1fr; }
+      .lcol { border-right: 0; }
+      section.view { display: none; }
+      .page-head { height: auto; min-height: 48px; padding: 6px 12px; gap: 8px; flex-wrap: wrap; }
+      .page-head h1 { font-size: 16px; }
+      #openall, #closeall { display: none; }
+      .page-head .theme-btn { display: inline-flex; margin-left: auto; font-size: 13px; }
+      .page-head .theme-btn span { padding: 4px 12px; }
+      nav.list .sm { padding: 12px 14px; font-size: 15px; }
+      nav.list li.f a { padding: 12px 14px 12px 32px; }
+      nav.list .t { font-size: 15px; }
+      nav.list .m { font-size: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -196,6 +210,7 @@ PAGE = """<!doctype html>
     <div class="lcol">
       <header class="page-head"><h1>@@LABEL@@ <span class="n">@@TOTAL@@</span></h1>
         <button type="button" id="openall">모두 펴기</button><button type="button" id="closeall">모두 접기</button>
+        <button type="button" class="theme-btn" title="화면 색"><span class="t-light">White</span><span class="t-dark">Black</span></button>
       </header>
       <nav class="list" aria-label="카테고리별 문서 목록">
 @@ITEMS@@
@@ -206,7 +221,7 @@ PAGE = """<!doctype html>
         <span class="vf" id="vf"><span class="stem"></span><span class="ext"></span></span><span class="sp"></span>
         <a id="vnew" target="_blank" rel="noopener" hidden>새 탭 ↗</a>
         <a id="vdl" hidden>다운로드</a>
-        <button type="button" class="theme-btn" id="theme" title="화면 색"><span class="t-light">White</span><span class="t-dark">Black</span></button></div>
+        <button type="button" class="theme-btn" title="화면 색"><span class="t-light">White</span><span class="t-dark">Black</span></button></div>
       <iframe id="view" title="문서 보기"></iframe>
     </section>
   </div>
@@ -228,11 +243,12 @@ PAGE = """<!doctype html>
       } catch {}
       try { view.contentWindow.postMessage({theme: root.dataset.theme}, "*"); } catch {}
     }
-    document.getElementById("theme").onclick = () => {
+    document.querySelectorAll(".theme-btn").forEach((b) => (b.onclick = () => {
       root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
       try { localStorage.setItem("theme", root.dataset.theme); } catch {}
       paintFrame();
-    };
+    }));
+    const mobile = matchMedia("(max-width: 760px)");
     view.addEventListener("load", paintFrame);
 
     // 카테고리 드롭다운: 접은 카테고리를 기억한다 (처음엔 모두 폄)
@@ -264,6 +280,7 @@ PAGE = """<!doctype html>
     }
     links.forEach((a) => a.addEventListener("click", (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;  // 새 탭 열기는 그대로
+      if (mobile.matches) { try { localStorage.setItem(KEY + ":last", a.dataset.path); } catch {} return; }  // 모바일: 문서로 이동
       e.preventDefault();
       show(a, true);
     }));
@@ -275,8 +292,11 @@ PAGE = """<!doctype html>
       let last = null;
       try { last = localStorage.getItem(KEY + ":last"); } catch {}
       const a = links.find((x) => x.dataset.path === want) || links.find((x) => x.dataset.path === last) || newest();
-      if (a) show(a, false);
+      if (!a) return;
+      if (mobile.matches) { links.forEach((x) => x.classList.toggle("on", x === a)); return; }  // 모바일: 문서는 누를 때만 연다
+      show(a, false);
     }
+    mobile.addEventListener("change", () => { if (!mobile.matches && !view.getAttribute("src")) fromHash(); });
     addEventListener("hashchange", fromHash);
     fromHash();
   </script>
